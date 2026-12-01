@@ -162,6 +162,42 @@
     line-height: 1.75;
 }
 
+.shasti-year-tabs {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 1.5rem;
+    padding: 0.35rem;
+    background: #FFFFFF;
+    border: 1px solid rgba(197, 138, 20, 0.28);
+    border-radius: 999px;
+    box-shadow: 0 6px 18px rgba(28, 25, 23, 0.05);
+}
+
+.shasti-year-tab {
+    border: none;
+    background: transparent;
+    color: #57534E;
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.92rem;
+    font-weight: 700;
+    padding: 0.55rem 1.4rem;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.shasti-year-tab:hover {
+    color: #B45309;
+    background: rgba(197, 138, 20, 0.08);
+}
+
+.shasti-year-tab.active {
+    background: linear-gradient(135deg, #B45309, #C58A14);
+    color: #FFFDF8;
+    box-shadow: 0 4px 14px rgba(180, 83, 9, 0.25);
+}
+
 .shasti-grid {
     list-style: none;
     margin: 0;

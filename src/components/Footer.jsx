@@ -199,7 +199,7 @@ const Footer = () => {
                     <div className="powered-by-wrapper">
                         <span>{isML ? 'സാങ്കേതിക സഹായം: ' : 'Sponsored & Powered by: '}</span>
                         <a href="https://technobyteinnovations.in/" target="_blank" rel="noopener noreferrer" className="powered-by-link">
-                            TechnobyteInnovations
+                            Technobyte Innovations
                         </a>
                     </div>
                 </div>

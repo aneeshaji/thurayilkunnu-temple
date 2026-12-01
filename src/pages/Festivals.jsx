@@ -30,6 +30,7 @@ const Festivals = () => {
     const { t, i18n } = useTranslation();
     const isML = i18n.language?.startsWith('ml');
     const [activePosterModal, setActivePosterModal] = useState(null);
+    const [shastiYear, setShastiYear] = useState('2027');
 
     const festivalsData = [
         {
@@ -128,6 +129,44 @@ const Festivals = () => {
         },
         { month: 'December', monthMl: 'ഡിസംബർ', day: '15', weekday: 'Tuesday', weekdayMl: 'ചൊവ്വ' }
     ];
+
+    /* ---- SHASTI DAYS 2027 (KERALA PANCHANGAM) ----
+     * `major: true` highlights 4 November (Skanda Sasthi) and 4 December (Subrahmanya Sasthi).
+     */
+    const shastiDays2027 = [
+        { month: 'January', monthMl: 'ജനുവരി', day: '14', weekday: 'Thursday', weekdayMl: 'വ്യാഴം' },
+        { month: 'February', monthMl: 'ഫെബ്രുവരി', day: '12', weekday: 'Friday', weekdayMl: 'വെള്ളി' },
+        { month: 'March', monthMl: 'മാർച്ച്', day: '14', weekday: 'Sunday', weekdayMl: 'ഞായർ' },
+        { month: 'April', monthMl: 'ഏപ്രിൽ', day: '12', weekday: 'Monday', weekdayMl: 'തിങ്കൾ' },
+        { month: 'May', monthMl: 'മെയ്', day: '11', weekday: 'Tuesday', weekdayMl: 'ചൊവ്വ' },
+        { month: 'June', monthMl: 'ജൂൺ', day: '09', weekday: 'Wednesday', weekdayMl: 'ബുധൻ' },
+        { month: 'July', monthMl: 'ജൂലൈ', day: '09', weekday: 'Friday', weekdayMl: 'വെള്ളി' },
+        { month: 'August', monthMl: 'ആഗസ്റ്റ്', day: '07', weekday: 'Saturday', weekdayMl: 'ശനി' },
+        { month: 'September', monthMl: 'സെപ്റ്റംബർ', day: '06', weekday: 'Monday', weekdayMl: 'തിങ്കൾ' },
+        { month: 'October', monthMl: 'ഒക്ടോബർ', day: '05', weekday: 'Tuesday', weekdayMl: 'ചൊവ്വ' },
+        {
+            month: 'November',
+            monthMl: 'നവംബർ',
+            day: '04',
+            weekday: 'Thursday',
+            weekdayMl: 'വ്യാഴം',
+            major: true,
+            noteEn: 'Skanda Sasthi — Major Festival',
+            noteMl: 'സ്കന്ദ ഷഷ്ഠി — പ്രധാന ഉത്സവം'
+        },
+        {
+            month: 'December',
+            monthMl: 'ഡിസംബർ',
+            day: '04',
+            weekday: 'Saturday',
+            weekdayMl: 'ശനി',
+            major: true,
+            noteEn: 'Subrahmanya Sasthi',
+            noteMl: 'സുബ്രഹ്മണ്യ ഷഷ്ഠി'
+        }
+    ];
+
+    const activeShastiDays = shastiYear === '2027' ? shastiDays2027 : shastiDays2026;
 
     const festivalSchemas = [
         buildEventSchema({
@@ -380,32 +419,59 @@ const Festivals = () => {
                 </div>
             </section>
 
-            {/* ---- SHASTI DAYS 2026 CALENDAR ---- */}
+            {/* ---- SHASTI DAYS 2026 & 2027 CALENDAR ---- */}
             <section className="festivals-container section-padding shasti-section">
                 <div className="container">
                     <div className="section-head text-center" style={{ marginBottom: '3rem' }}>
                         <span className="section-label" style={{ justifyContent: 'center' }}>
                             <Calendar size={18} />
-                            <span>{isML ? '2026 ശഷ്ഠി ദിവസങ്ങൾ' : 'Shasti Days 2026'}</span>
+                            <span>{isML ? `${shastiYear} ശഷ്ഠി ദിവസങ്ങൾ` : `Shasti Days ${shastiYear}`}</span>
                         </span>
                         <h2 className="heading-secondary">
                             {isML ? 'ശ്രീ സുബ്രഹ്മണ്യ ഷഷ്ഠി പൂജാ ദിവസങ്ങൾ' : 'Subrahmanya Sashti Pooja Days'}
                         </h2>
                         <p className="shasti-intro">
-                            {isML
-                                ? '2026 ലെ ശ്രീ സുബ്രഹ്മണ്യ സ്വാമിക്കുള്ള ശഷ്ഠി ദിവസങ്ങൾ. നവംബർ 15, ഞായർ — സ്കന്ദ ഷഷ്ഠി ആണ് ആസംവർഷത്തിലെ പ്രധാന ഉത്സവം.'
-                                : 'All Shasti days for Sri Subrahmanya Swami in 2026. November 15, Sunday — Skanda Sasthi is the major festival of the year.'}
+                            {shastiYear === '2027'
+                                ? (isML
+                                    ? '2027 ലെ ശ്രീ സുബ്രഹ്മണ്യ സ്വാമിക്കുള്ള ശഷ്ഠി ദിവസങ്ങൾ. നവംബർ 4, വ്യാഴം (സ്കന്ദ ഷഷ്ഠി), ഡിസംബർ 4, ശനി (സുബ്രഹ്മണ്യ ഷഷ്ഠി) എന്നിവയാണ് ഈ വർഷത്തെ പ്രധാന ശഷ്ഠി ദിനങ്ങൾ.'
+                                    : 'All Shasti days for Sri Subrahmanya Swami in 2027. November 4, Thursday (Skanda Sasthi) and December 4, Saturday (Subrahmanya Sasthi) are the major Shasti days of the year.')
+                                : (isML
+                                    ? '2026 ലെ ശ്രീ സുബ്രഹ്മണ്യ സ്വാമിക്കുള്ള ശഷ്ഠി ദിവസങ്ങൾ. നവംബർ 15, ഞായർ — സ്കന്ദ ഷഷ്ഠി ആണ് ആസംവർഷത്തിലെ പ്രധാന ഉത്സവം.'
+                                    : 'All Shasti days for Sri Subrahmanya Swami in 2026. November 15, Sunday — Skanda Sasthi is the major festival of the year.')}
                         </p>
+
+                        <div className="shasti-year-tabs" role="tablist" aria-label={isML ? 'വർഷം തിരഞ്ഞെടുക്കുക' : 'Select Shasti calendar year'}>
+                            <button
+                                type="button"
+                                role="tab"
+                                aria-selected={shastiYear === '2027'}
+                                className={`shasti-year-tab ${shastiYear === '2027' ? 'active' : ''}`}
+                                onClick={() => setShastiYear('2027')}
+                            >
+                                {isML ? '2027 കലണ്ടർ' : '2027 Calendar'}
+                            </button>
+                            <button
+                                type="button"
+                                role="tab"
+                                aria-selected={shastiYear === '2026'}
+                                className={`shasti-year-tab ${shastiYear === '2026' ? 'active' : ''}`}
+                                onClick={() => setShastiYear('2026')}
+                            >
+                                {isML ? '2026 കലണ്ടർ' : '2026 Calendar'}
+                            </button>
+                        </div>
                     </div>
 
                     <motion.ul
+                        key={shastiYear}
                         className="shasti-grid"
                         variants={stagger}
-                        {...inViewProps()}
+                        initial="hidden"
+                        animate="show"
                     >
-                        {shastiDays2026.map((d) => (
+                        {activeShastiDays.map((d) => (
                             <motion.li
-                                key={`${d.month}-${d.day}`}
+                                key={`${shastiYear}-${d.month}-${d.day}`}
                                 className={`shasti-item ${d.major ? 'shasti-major' : ''}`}
                                 variants={cardVariant}
                                 whileHover={{ y: -6, scale: 1.02 }}
