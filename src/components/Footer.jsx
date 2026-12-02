@@ -9,6 +9,33 @@ import { sendContactEmail } from '../utils/contactForm';
 import { CONTACT_EMAIL, PHONE_PRIMARY, PHONE_SECONDARY, FACEBOOK_URL, INSTAGRAM_URL } from '../constants/site';
 import '../styles/Footer.css';
 
+const SUBRAHMANYA_MANTRAS = [
+    {
+        ml: 'ഓം ശരവണ ഭവഃ',
+        en: 'Om Saravanabhava'
+    },
+    {
+        ml: 'ഓം ശ്രീ സുബ്രഹ്മണ്യായ നമഃ',
+        en: 'Om Sree Subrahmanyaya Namah'
+    },
+    {
+        ml: 'ഓം തത്പുരുഷായ വിദ്മഹേ മഹാസേനായ ധീമഹി തന്നോ ഷണ്മുഖ പ്രചോദയാത്',
+        en: 'Om Tatpurushaya Vidmahe Mahasenaya Dhimahi Tanno Shanmukhah Prachodayat'
+    },
+    {
+        ml: 'വേൽ മുരുകാ ഹരോ ഹരാ • സ്വാമി ശരണം',
+        en: 'Vel Muruga Haro Hara'
+    },
+    {
+        ml: 'ജ്ഞാനശക്തിധര സ്കന്ദ വല്ലീകല്യാണ സുന്ദര',
+        en: 'Jnanashaktidhara Skanda Vallikalyana Sundara'
+    },
+    {
+        ml: 'സർവ്വത്ര സുഖിനോ ഭവന്തു — ഭഗവാൻ സുബ്രഹ്മണ്യന്റെ കൃപ ഏവർക്കും ഭവിക്കട്ടെ',
+        en: 'Sarvatra Sukhino Bhavantu — May Divine Blessings & Peace Encompass All'
+    }
+];
+
 const Footer = () => {
     const { t, i18n } = useTranslation();
     const isML = i18n.language === 'ml';
@@ -48,16 +75,33 @@ const Footer = () => {
 
     return (
         <footer className="footer modern-footer">
-            {/* Top Auspicious Blessing Ribbon */}
-            <div className="footer-blessing-ribbon">
-                <div className="container blessing-inner">
-                    <div className="blessing-left">
-                        <span className="blessing-sparkle"><Sparkles size={16} /></span>
-                        <span className="blessing-quote">
-                            {isML 
-                                ? '"സർവ്വത്ര സുഖിനോ ഭവന്തു — ലോകത്തിന് മുഴുവൻ ശാന്തിയും ഐശ്വര്യവും ഭവിക്കട്ടെ"'
-                                : '"സർവ്വത്ര സുഖിനോ ഭവന്തു — May Divine Blessings & Peace Encompass All"'}
-                        </span>
+            {/* Top Auspicious Subrahmanya Mantra Marquee Ribbon */}
+            <div className="footer-blessing-ribbon" aria-label={isML ? 'സുബ്രഹ്മണ്യ മന്ത്രങ്ങൾ' : 'Sacred Subrahmanya Mantras'}>
+                <div className="mantra-marquee-shell">
+                    <div className="mantra-marquee-track">
+                        {[0, 1].map((dupIndex) => (
+                            <div
+                                key={dupIndex}
+                                className="mantra-marquee-group"
+                                aria-hidden={dupIndex === 1 ? 'true' : undefined}
+                            >
+                                {SUBRAHMANYA_MANTRAS.map((mantra, idx) => (
+                                    <span key={`${dupIndex}-${idx}`} className="mantra-item">
+                                        <span className="blessing-sparkle" aria-hidden="true">
+                                            <Sparkles size={14} />
+                                        </span>
+                                        <span className="mantra-ml">{mantra.ml}</span>
+                                        {!isML && (
+                                            <>
+                                                <span className="mantra-sep" aria-hidden="true">·</span>
+                                                <span className="mantra-en">{mantra.en}</span>
+                                            </>
+                                        )}
+                                        <span className="mantra-om" aria-hidden="true">ॐ</span>
+                                    </span>
+                                ))}
+                            </div>
+                        ))}
                     </div>
                 </div>
             </div>

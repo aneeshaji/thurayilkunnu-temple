@@ -35,55 +35,108 @@
   line-height: 1;
 }
 
-/* ── TOP AUSPICIOUS BLESSING RIBBON ── */
+/* ── TOP AUSPICIOUS BLESSING MARQUEE RIBBON ── */
 .footer-blessing-ribbon {
-    background: rgba(28, 25, 23, 0.65);
-    border-bottom: 1px solid rgba(217, 119, 6, 0.20);
-    padding: 1.1rem 0;
+    background: linear-gradient(90deg, rgba(18, 14, 11, 0.96) 0%, rgba(46, 26, 7, 0.82) 50%, rgba(18, 14, 11, 0.96) 100%);
+    border-bottom: 1px solid rgba(245, 158, 11, 0.28);
+    padding: 0.9rem 0;
     backdrop-filter: blur(8px);
+    position: relative;
+    overflow: hidden;
 }
 
-.blessing-inner {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 1rem;
+.mantra-marquee-shell {
+    width: 100%;
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
 }
 
-.blessing-left {
+.mantra-marquee-track {
+    display: flex;
+    width: max-content;
+    animation: mantraMarquee 52s linear infinite;
+}
+
+.footer-blessing-ribbon:hover .mantra-marquee-track {
+    animation-play-state: paused;
+}
+
+.mantra-marquee-group {
     display: flex;
     align-items: center;
-    gap: 10px;
+    flex-shrink: 0;
+}
+
+.mantra-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0 1.4rem;
+    white-space: nowrap;
 }
 
 .blessing-sparkle {
+    display: inline-flex;
+    align-items: center;
     color: #FCD34D;
+    filter: drop-shadow(0 0 6px rgba(252, 211, 77, 0.45));
     animation: floatSoft 3s ease-in-out infinite;
 }
 
-.blessing-quote {
-    font-family: 'Cinzel', serif;
-    font-size: 0.95rem;
-    font-style: italic;
-    color: #FCD34D;
-    letter-spacing: 0.5px;
+.mantra-ml {
+    font-family: 'Noto Sans Malayalam', 'Cinzel', serif;
+    font-size: 0.94rem;
+    font-weight: 600;
+    color: #FDE68A;
+    letter-spacing: 0.25px;
 }
 
-.temple-trust-tag {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    background: rgba(217, 119, 6, 0.12);
-    border: 1px solid rgba(217, 119, 6, 0.30);
-    padding: 4px 14px;
-    border-radius: 20px;
-    font-size: 0.76rem;
+.mantra-sep {
+    color: rgba(245, 158, 11, 0.65);
     font-weight: 700;
-    font-family: 'Outfit', sans-serif;
-    color: rgba(255, 255, 255, 0.85);
-    text-transform: uppercase;
-    letter-spacing: 1px;
+}
+
+.mantra-en {
+    font-family: 'Cinzel', serif;
+    font-size: 0.9rem;
+    font-style: italic;
+    color: #FCD34D;
+    letter-spacing: 0.55px;
+}
+
+.mantra-om {
+    margin-left: 0.75rem;
+    font-family: 'Cinzel', serif;
+    font-size: 0.95rem;
+    color: rgba(245, 158, 11, 0.7);
+    text-shadow: 0 0 10px rgba(245, 158, 11, 0.35);
+}
+
+@keyframes mantraMarquee {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .mantra-marquee-track {
+        animation: none;
+        flex-wrap: wrap;
+        width: 100%;
+        justify-content: center;
+    }
+    .mantra-marquee-group:nth-child(2) {
+        display: none;
+    }
+    .mantra-item {
+        white-space: normal;
+        justify-content: center;
+        padding: 0.35rem 1rem;
+    }
 }
 
 /* ── MAIN FOOTER CONTAINER ── */
@@ -443,8 +496,9 @@
 
 @media (max-width: 640px) {
   .footer-container { grid-template-columns: 1fr; gap: 2.8rem; padding: 3.5rem 1.25rem 2.5rem; }
-  .footer-blessing-ribbon { padding: 1rem 1.25rem; }
-  .blessing-inner { flex-direction: column; text-align: center; }
+  .footer-blessing-ribbon { padding: 0.75rem 0; }
+  .mantra-ml { font-size: 0.86rem; }
+  .mantra-en { font-size: 0.82rem; }
   .footer-bottom-container { padding: 1.5rem 1.25rem; flex-direction: column; text-align: center; gap: 0.6rem; }
   /* Ensure long address text wraps on small screens */
   .footer-contact-details .contact-line span {
