@@ -90,6 +90,19 @@ const Banner = () => {
             phoneText: isML ? 'നേർച്ചയ്ക്ക് വിളിക്കുക: 9072722205' : 'Call Devaswom: 9072722205'
         },
         {
+            url: '/images/gallery/chuttuvilakku_night.jpg',
+            tag: isML ? '✦ മണ്ഡലകാല പുണ്യോത്സവം — വൃശ്ചികം 1 മുതൽ ധനു 12 വരെ (41 ദിനങ്ങൾ)' : '✦ Sacred Mandala Kaalam — Vrischikam 1 to Dhanu 12 (17 Nov – 27 Dec)',
+            title: isML ? 'വൃശ്ചിക ചിറപ്പ് &' : 'Vrischika Chirappu &',
+            highlight: isML ? 'മണ്ഡലകാല മഹോത്സവം' : 'Mandala Kaalam 2026',
+            desc: isML
+                ? '41 ദിവസത്തെ പുണ്യ മണ്ഡലവ്രതവും വൃശ്ചിക ചിറപ്പും — നിത്യ ചുറ്റുവിളക്ക്, വിശേഷാൽ ദീപാരാധന, ഭജന, അന്നദാനം. ചിറപ്പ് വഴിപാടുകൾക്ക്: 9072722205.'
+                : '41 sacred days of Mandala Vratam, evening Chuttuvilakku illumination, Chirappu poojas, bhajans, and Annadanam. Sponsor Chirappu: 9072722205.',
+            isFestivalSlide: true,
+            actionLink: '/festivals',
+            actionText: isML ? 'മണ്ഡലകാല വിവരങ്ങൾ' : 'View Mandala Details',
+            phoneText: isML ? 'ചിറപ്പിന് വിളിക്കുക: 9072722205' : 'Call Devaswom: 9072722205'
+        },
+        {
             url: '/images/banners/banner1.jpg',
             tag: isML ? 'കരുനാഗപ്പള്ളിയിലെ പുണ്യ സങ്കേതം' : 'Divine Abode in Karunagappally, Kerala',
             title: isML ? 'ഭഗവാൻ മുരുകന്റെ' : 'Sacred Sanctuary of',

@@ -1421,7 +1421,7 @@ Please confirm my booking. Thank you!`;
                                     {isML ? 'പ്രത്യേക നേർച്ച ക്ഷണം' : 'Special Festival Offering'}
                                 </span>
                                 <span style={{ color: '#FDE68A', fontSize: '0.78rem', fontWeight: '700' }}>
-                                    {isML ? '2026 നവംബർ 15 (1202 തുലാം 29)' : '15 November 2026 (1202 Thulam 29)'}
+                                    {isML ? '2026 നവംബർ 17 – ഡിസംബർ 27 (1202 വൃശ്ചികം 01 – ധനു 12)' : '17 Nov – 27 Dec 2026 (1202 Vrischikam 01 – Dhanu 12)'}
                                 </span>
                             </div>
                             <h3 style={{
@@ -1431,12 +1431,12 @@ Please confirm my booking. Thank you!`;
                                 margin: '0 0 6px',
                                 fontFamily: "'Cinzel', 'Noto Sans Malayalam', serif"
                             }}>
-                                {isML ? 'സ്കന്ദഷഷ്ടി മഹോത്സവം — നേർച്ച സമർപ്പണങ്ങൾ' : 'Skanda Shashti Mahotsavam — Offerings Dedication'}
+                                {isML ? 'വൃശ്ചിക ചിറപ്പ് (മണ്ഡലകാലം) & സ്കന്ദപുരാണ സത്രം — സമർപ്പണങ്ങൾ' : 'Vrischika Chirappu (Mandala Kaalam) & Sathram — Offerings Dedication'}
                             </h3>
                             <p style={{ color: 'rgba(255, 255, 255, 0.88)', fontSize: '0.88rem', margin: 0, lineHeight: 1.6 }}>
                                 {isML 
-                                    ? 'അന്നേ ദിവസം ഷഷ്ടി പൂജ, ക്ഷേത്രാലങ്കാരം, ചെണ്ടമേളം തുടങ്ങിയവ ഭഗവാന് നേർച്ചയായി സമർപ്പിക്കുവാൻ ആഗ്രഹിക്കുന്ന ഭക്തജനങ്ങൾ എത്രയും വേഗം ദേവസ്വം ഓഫീസുമായോ (9072722205) ബന്ധപ്പെടുക.'
-                                    : 'Devotees wishing to dedicate Shashti Pooja, Kshethralankaram (Floral & Illumination Decor), Chenda Melam, etc. are requested to contact Devaswom: 9072722205.'}
+                                    ? 'മണ്ഡലകാലത്തെ വൃശ്ചിക ചിറപ്പ്, ചുറ്റുവിളക്ക്, വിശേഷാൽ ദീപാരാധന എന്നിവയും സ്കന്ദപുരാണ സത്രത്തോടനുബന്ധിച്ചുള്ള പ്രഭാത-രാത്രി ഭക്ഷണ സ്പോൺസർഷിപ്പും ദ്രവ്യ സമർപ്പണങ്ങളും നടത്തുന്നതിനായി ദേവസ്വം ഓഫീസുമായി (9072722205) ബന്ധപ്പെടുക.'
+                                    : 'Devotees wishing to sponsor daily Vrischika Chirappu, Chuttuvilakku illumination during Mandala Kaalam, or breakfast/dinner Annadanam & offerings for the 4th Skanda Purana Sathram may contact Devaswom: 9072722205.'}
                             </p>
                         </div>
                         <div style={{ display: 'flex', gap: '10px', alignItems: 'center', flexWrap: 'wrap' }}>

@@ -59,6 +59,20 @@ const Festivals = () => {
             posterImage: '/images/festivals/skanda_purana_sathram_2026_poster.jpg'
         },
         {
+            id: 7,
+            name: isML ? 'വൃശ്ചിക ചിറപ്പും മണ്ഡലകാലവും' : 'Vrischika Chirappu (Mandala Kaalam)',
+            date: isML ? 'വൃശ്ചികം 1 – ധനു 12 (നവംബർ 17 – ഡിസംബർ 27)' : 'Vrischikam 1 – Dhanu 12 (17 Nov – 27 Dec)',
+            tag: isML ? '✦ മണ്ഡലകാല പുണ്യോത്സവം — 41 ദിനങ്ങൾ' : '✦ 41-Day Sacred Mandala Kaalam Season',
+            description: isML
+                ? 'വൃശ്ചികം ഒന്നിന് ആരംഭിച്ച് മണ്ഡലപൂജയോടെ സമാപിക്കുന്ന 41 ദിവസത്തെ പുണ്യ മണ്ഡലകാലവും വൃശ്ചിക ചിറപ്പും. എല്ലാ ദിവസവും വൈകുന്നേരം ചുറ്റുവിളക്ക്, ചിറപ്പ് പൂജ, വിശേഷാൽ ദീപാരാധന, ഭജന, അന്നദാനം എന്നിവ ഭക്തിപൂർവ്വം നടക്കുന്നു. ചിറപ്പ് വഴിപാടുകൾക്ക്: 9072722205.'
+                : 'The sacred 41-day Mandala Kaalam observed from Vrischikam 1 through Mandala Pooja. Devotees observe Mandala Vratam alongside daily evening Chuttuvilakku illumination, Chirappu Pooja, Special Deeparadhana, Bhajans, and Annadanam. Office: 9072722205.',
+            image: '/images/gallery/chuttuvilakku_night.jpg',
+            icon: <Sparkles size={24} />,
+            highlights: isML
+                ? ['ചുറ്റുവിളക്ക് ദീപാലങ്കാരം', '41 ദിന മണ്ഡലവ്രതം', 'ചിറപ്പ് പൂജയും ഭജനയും', 'മണ്ഡല പൂജ സമാപനം']
+                : ['Chuttuvilakku Illumination', '41-Day Mandala Vratam', 'Chirappu Pooja & Bhajans', 'Mandala Pooja Finale']
+        },
+        {
             id: 3,
             name: t('festivals_page.list.thaipusam.name'),
             date: t('festivals_page.list.thaipusam.date'),
@@ -170,6 +184,16 @@ const Festivals = () => {
 
     const festivalSchemas = [
         buildEventSchema({
+            name: isML ? 'വൃശ്ചിക ചിറപ്പും മണ്ഡലകാലവും 2026' : 'Vrischika Chirappu & Mandala Kaalam 2026',
+            description: isML
+                ? 'തുറയിൽക്കുന്ന് ശ്രീ സുബ്രഹ്മണ്യസ്വാമി ക്ഷേത്രത്തിലെ 41 ദിവസത്തെ മണ്ഡലകാല വൃശ്ചിക ചിറപ്പ് — നിത്യ ചുറ്റുവിളക്ക്, ചിറപ്പ് പൂജ, വിശേഷാൽ ദീപാരാധന, മണ്ഡല പൂജ.'
+                : '41-day sacred Mandala Kaalam & Vrischika Chirappu at Thurayilkunnu Sree Subrahmanya Swami Temple — daily Chuttuvilakku illumination, Chirappu pooja, and Mandala Pooja.',
+            startDate: '2026-11-17T05:00:00+05:30',
+            endDate: '2026-12-27T21:00:00+05:30',
+            image: '/images/gallery/chuttuvilakku_night.jpg',
+            url: '/festivals'
+        }),
+        buildEventSchema({
             name: isML ? 'നാലാമത് സ്കന്ദപുരാണ വിചാര സത്രം 2026' : '4th Skanda Purana Vichara Sathram 2026',
             description: isML
                 ? 'തുറയിൽക്കുന്ന് ശ്രീ സുബ്രഹ്മണ്യസ്വാമി ക്ഷേത്രത്തിലെ നാലാമത് സ്കന്ദപുരാണ വിചാര സത്രം — സ്കന്ദപുരാണ പാരായണം, ആത്മീയ പ്രഭാഷണങ്ങൾ, നിത്യ അന്നദാനം.'
@@ -206,11 +230,11 @@ const Festivals = () => {
             <SEO 
                 title={isML ? 'വിശേഷാൽ മഹോത്സവങ്ങൾ' : 'Temple Festivals & Celebrations'}
                 description={isML
-                    ? 'തുറയിൽക്കുന്ന് ശ്രീ സുബ്രഹ്മണ്യസ്വാമി ക്ഷേത്രത്തിലെ വാർഷിക മഹോത്സവങ്ങൾ — തൈപ്പൂയം, സ്കന്ദഷഷ്ടി, കാവടിയാട്ടം, പ്രതിഷ്ഠാദിനം (ഉത്രട്ടാതി), തൃക്കാർത്തിക. ഉത്സവ തീയതികളും പൂജാ വിവരങ്ങളും.'
-                    : 'Discover holy festivals at Thurayilkunnu Sree Subrahmanya Swami Temple, Karunagappally — Thaipusam with Kavadiyattam, Grand Skanda Shashti, Prathishta Dinam (Uthrattathi), and Thrikarthika.'}
+                    ? 'തുറയിൽക്കുന്ന് ശ്രീ സുബ്രഹ്മണ്യസ്വാമി ക്ഷേത്രത്തിലെ വാർഷിക മഹോത്സവങ്ങൾ — വൃശ്ചിക ചിറപ്പ് (മണ്ഡലകാലം), തൈപ്പൂയം, സ്കന്ദഷഷ്ടി, കാവടിയാട്ടം, പ്രതിഷ്ഠാദിനം (ഉത്രട്ടാതി), തൃക്കാർത്തിക.'
+                    : 'Discover holy festivals at Thurayilkunnu Sree Subrahmanya Swami Temple, Karunagappally — Vrischika Chirappu (Mandala Kaalam), Thaipusam with Kavadiyattam, Grand Skanda Shashti, Uthrattathi, and Thrikarthika.'}
                 keywords={isML
-                    ? 'തുറയിൽക്കുന്ന് ഉത്സവങ്ങൾ, തൈപ്പൂയം മഹോത്സവം, സ്കന്ദഷഷ്ടി 2026, കാവടിയാട്ടം കൊല്ലം, കരുനാഗപ്പള്ളി ക്ഷേത്ര ഉത്സവങ്ങൾ, ഉത്രട്ടാതി ഉത്സവം, തൃക്കാർത്തിക'
-                    : 'Thurayilkunnu temple festivals, Thaipusam Kerala, Skanda Shashti 2026, Kavadiyattam Karunagappally, Kollam temple festivals, Subrahmanya festivals Kerala'}
+                    ? 'തുറയിൽക്കുന്ന് ഉത്സവങ്ങൾ, വൃശ്ചിക ചിറപ്പ്, മണ്ഡലകാലം, തൈപ്പൂയം മഹോത്സവം, സ്കന്ദഷഷ്ടി, കാവടിയാട്ടം കൊല്ലം, കരുനാഗപ്പള്ളി ക്ഷേത്ര ഉത്സവങ്ങൾ, ഉത്രട്ടാതി ഉത്സവം, തൃക്കാർത്തിക'
+                    : 'Thurayilkunnu temple festivals, Vrischika Chirappu, Mandala Kaalam, Thaipusam Kerala, Skanda Shashti, Kavadiyattam Karunagappally, Kollam temple festivals'}
                 url="/festivals"
                 image="/images/banners/banner_festivals.jpg"
                 breadcrumbs={[{ name: isML ? 'ഉത്സവങ്ങൾ' : 'Festivals', url: '/festivals' }]}

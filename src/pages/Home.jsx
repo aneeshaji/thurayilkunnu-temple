@@ -295,6 +295,14 @@ const Home = () => {
                 : 'Sponsorship of morning & dinner Annadanam, rice, vegetables, groceries, and pooja offerings. Office: 9072722205.', 
             image: '/images/festivals/skanda_purana_sathram_2026_poster.jpg' 
         },
+        {
+            name: isML ? 'വൃശ്ചിക ചിറപ്പ് (മണ്ഡലകാലം)' : 'Vrischika Chirappu (Mandala Kaalam)',
+            date: isML ? 'വൃശ്ചികം 1 – ധനു 12 (നവംബർ 17 – ഡിസംബർ 27)' : 'Vrischikam 1 – Dhanu 12 (Nov 17 – Dec 27)',
+            desc: isML
+                ? '41 ദിവസത്തെ പുണ്യ മണ്ഡലവ്രതവും വൃശ്ചിക ചിറപ്പും — ദിവസേന ചുറ്റുവിളക്ക്, ചിറപ്പ് പൂജ, ഭജന, മണ്ഡല പൂജ സമാപനം.'
+                : '41 sacred days of Mandala Vratam observed with evening Chuttuvilakku illumination, Chirappu poojas, bhajans, and Mandala Pooja.',
+            image: '/images/gallery/chuttuvilakku_night.jpg'
+        },
         { 
             name: isML ? 'ഉത്രട്ടാതി തിരുമഹോത്സവം' : 'Annual Uthrattathi Mahotsavam', 
             date: isML ? 'കുംഭം (ഫെബ്രുവരി - മാർച്ച്)' : 'Kumbham (February – March)', 
@@ -370,18 +378,29 @@ const Home = () => {
         url: '/festivals'
     });
 
+    const mandalaKaalamEvent = buildEventSchema({
+        name: isML ? 'വൃശ്ചിക ചിറപ്പും മണ്ഡലകാലവും 2026' : 'Vrischika Chirappu & Mandala Kaalam 2026',
+        description: isML
+            ? 'തുറയിൽക്കുന്ന് ശ്രീ സുബ്രഹ്മണ്യസ്വാമി ക്ഷേത്രത്തിലെ 41 ദിവസത്തെ മണ്ഡലകാല വൃശ്ചിക ചിറപ്പ് — നിത്യ ചുറ്റുവിളക്ക്, ചിറപ്പ് പൂജ, വിശേഷാൽ ദീപാരാധന.'
+            : '41-day Mandala Kaalam & Vrischika Chirappu at Thurayilkunnu Sree Subrahmanya Swami Temple — evening Chuttuvilakku illumination and Chirappu poojas.',
+        startDate: '2026-11-17T05:00:00+05:30',
+        endDate: '2026-12-27T21:00:00+05:30',
+        image: '/images/gallery/chuttuvilakku_night.jpg',
+        url: '/festivals'
+    });
+
     return (
         <div className={`sanctuary-home-page ${isML ? 'lang-ml' : ''}`}>
             <SEO
                 title={isML ? 'തുറയിൽക്കുന്ന് ശ്രീ സുബ്രഹ്മണ്യസ്വാമി ക്ഷേത്രം' : 'Thurayilkunnu Sree Subrahmanya Swami Temple'}
                 description={isML
-                    ? 'തുറയിൽക്കുന്ന് ശ്രീ സുബ്രഹ്മണ്യസ്വാമി ക്ഷേത്രം, കരുനാഗപ്പള്ളി, കൊല്ലം. നിത്യ പൂജകൾ, വഴിപാടുകൾ, സ്കന്ദഷഷ്ടി മഹോത്സവം, തൈപ്പൂയം, പ്രതിഷ്ഠാദിനം, നിത്യ പഞ്ചാംഗം.'
-                    : 'Thurayilkunnu Sree Subrahmanya Swami Temple at Karunagappally, Kollam, Kerala — ancient Hindu shrine dedicated to Lord Subrahmanya (Murugan). Daily Panchangam, traditional poojas, Thaipusam & Skanda Shashti Mahotsavam.'}
+                    ? 'തുറയിൽക്കുന്ന് ശ്രീ സുബ്രഹ്മണ്യസ്വാമി ക്ഷേത്രം, കരുനാഗപ്പള്ളി, കൊല്ലം. നിത്യ പൂജകൾ, വഴിപാടുകൾ, വൃശ്ചിക ചിറപ്പ് (മണ്ഡലകാലം), സ്കന്ദഷഷ്ടി മഹോത്സവം, തൈപ്പൂയം, പ്രതിഷ്ഠാദിനം, നിത്യ പഞ്ചാംഗം.'
+                    : 'Thurayilkunnu Sree Subrahmanya Swami Temple at Karunagappally, Kollam, Kerala — ancient Hindu shrine dedicated to Lord Subrahmanya (Murugan). Daily Panchangam, Vrischika Chirappu (Mandala Kaalam), poojas, Thaipusam & Skanda Shashti.'}
                 keywords={isML
-                    ? 'തുറയിൽക്കുന്ന് ക്ഷേത്രം, സുബ്രഹ്മണ്യ സ്വാമി ക്ഷേത്രം, കരുനാഗപ്പള്ളി ക്ഷേത്രങ്ങൾ, മുരുകൻ ക്ഷേത്രം കേരളം, സ്കന്ദഷഷ്ടി, തൈപ്പൂയം, വഴിപാടുകൾ, പൂജാ സമയം, ആലുംകടവ്'
-                    : 'Thurayilkunnu temple, Thurayilkunnu Sree Subrahmanya Swami Temple, Karunagappally temple, Murugan temple Kerala, Lord Subrahmanya, Thaipusam 2026, Skanda Shashti, Kollam temples, vazhipadu, temple timings'}
+                    ? 'തുറയിൽക്കുന്ന് ക്ഷേത്രം, സുബ്രഹ്മണ്യ സ്വാമി ക്ഷേത്രം, വൃശ്ചിക ചിറപ്പ്, മണ്ഡലകാലം, കരുനാഗപ്പള്ളി ക്ഷേത്രങ്ങൾ, മുരുകൻ ക്ഷേത്രം കേരളം, സ്കന്ദഷഷ്ടി, തൈപ്പൂയം, വഴിപാടുകൾ, പൂജാ സമയം, ആലുംകടവ്'
+                    : 'Thurayilkunnu temple, Thurayilkunnu Sree Subrahmanya Swami Temple, Vrischika Chirappu, Mandala Kaalam, Karunagappally temple, Murugan temple Kerala, Lord Subrahmanya, Thaipusam, Skanda Shashti, Kollam temples'}
                 url="/"
-                schema={[upcomingFestivalEvent]}
+                schema={[upcomingFestivalEvent, mandalaKaalamEvent]}
                 faqs={homeFaqs}
             />
             <Banner />

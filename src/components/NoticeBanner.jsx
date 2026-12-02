@@ -27,6 +27,26 @@ const TEMPLE_NOTICES = [
         actionLink: '/festivals',
         actionText_en: 'View Festival Details',
         actionText_ml: 'ഉത്സവ വിവരങ്ങൾ കാണുക'
+    },
+    {
+        id: 'vrischika-chirappu-mandala-2026',
+        tag_en: 'Mandala Kaalam • Now Ongoing',
+        tag_ml: 'മണ്ഡലകാലം • ഇപ്പോൾ നടക്കുന്നു',
+        tagType: 'gold',
+        urgent: false,
+        timings: true,
+        date_en: '17 Nov – 27 Dec 2026 (1202 Vrischikam 01 – Dhanu 12)',
+        date_ml: '2026 നവംബർ 17 – ഡിസംബർ 27 (1202 വൃശ്ചികം 01 – ധനു 12)',
+        title_en: 'Vrischika Chirappu & Mandala Kaalam',
+        title_ml: 'വൃശ്ചിക ചിറപ്പും മണ്ഡലകാല മഹോത്സവവും',
+        desc_en: '41 sacred days of Mandala Vratam, evening Chuttuvilakku & Chirappu illumination, special poojas, devotional bhajans, and Annadanam. Contact the Devaswom Office to sponsor daily Chirappu offerings: 9072722205.',
+        desc_ml: '41 ദിവസത്തെ പുണ്യ മണ്ഡലവ്രതവും വൃശ്ചിക ചിറപ്പും — ദിവസേന വൈകുന്നേരം ചുറ്റുവിളക്ക്, ചിറപ്പ് പൂജ, വിശേഷാൽ ദീപാരാധന, ഭജന, അന്നദാനം എന്നിവ ഭക്തിപൂർവ്വം നടക്കുന്നു. ചിറപ്പ് സമർപ്പണങ്ങൾക്ക് വിളിക്കുക: 9072722205.',
+        timings_en: 'Evening Chirappu, Chuttuvilakku & Special Deeparadhana (05:30 PM – 08:00 PM) throughout Mandala Kaalam.',
+        timings_ml: 'മണ്ഡലകാലത്തെ എല്ലാ ദിവസവും വൈകുന്നേരം 05:30 PM മുതൽ 08:00 PM വരെ ചിറപ്പ്, ചുറ്റുവിളക്ക്, വിശേഷാൽ ദീപാരാധന.',
+        helpline: '9072722205',
+        actionLink: '/festivals',
+        actionText_en: 'View Mandala Kaalam Details',
+        actionText_ml: 'മണ്ഡലകാല വിവരങ്ങൾ കാണുക'
     }
 ];
 
