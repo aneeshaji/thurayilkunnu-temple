@@ -176,3 +176,36 @@ export const buildEventSchema = ({ name, description, startDate, endDate, image,
     },
     url: url ? (url.startsWith('http') ? url : `${SITE_URL}${url}`) : SITE_URL
 });
+
+const POSTER_META_MAP = {
+    '/images/festivals/skanda_purana_sathram_2026_poster.jpg': {
+        titleEn: '4th Skanda Purana Vichara Sathram 2026 — Official Circular',
+        titleMl: 'നാലാമത് സ്കന്ദപുരാണ വിചാര സത്രം 2026 — ഔദ്യോഗിക അറിയിപ്പ്',
+        subEn: `${TEMPLE_NAME_EN} • 22 – 27 Dec 2026 (1202 Dhanu 07 – 12)`,
+        subMl: `${TEMPLE_NAME_ML} • 2026 ഡിസംബർ 22 – 27 (1202 ധനു 07 – 12)`,
+        alt: '4th Skanda Purana Vichara Sathram 2026 Official Circular'
+    },
+    '/images/festivals/skanda_sashti_2026_poster.jpg': {
+        titleEn: 'Skanda Shashti Mahotsavam 2026 — Official Circular',
+        titleMl: 'സ്കന്ദഷഷ്ടി മഹോത്സവം 2026 — ഔദ്യോഗിക അറിയിപ്പ്',
+        subEn: `${TEMPLE_NAME_EN} • 15 Nov 2026 (1202 Thulam 29)`,
+        subMl: `${TEMPLE_NAME_ML} • 2026 നവംബർ 15 (1202 തുലാം 29)`,
+        alt: 'Skanda Shashti Mahotsavam 2026 Official Circular'
+    }
+};
+
+export const getPosterMeta = (posterUrl, isML = false) => {
+    const entry = POSTER_META_MAP[posterUrl];
+    if (!entry) {
+        return {
+            title: isML ? 'ഔദ്യോഗിക ക്ഷേത്ര അറിയിപ്പ്' : 'Official Temple Circular',
+            subtitle: isML ? TEMPLE_NAME_ML : TEMPLE_NAME_EN,
+            alt: 'Official Temple Announcement'
+        };
+    }
+    return {
+        title: isML ? entry.titleMl : entry.titleEn,
+        subtitle: isML ? entry.subMl : entry.subEn,
+        alt: entry.alt
+    };
+};

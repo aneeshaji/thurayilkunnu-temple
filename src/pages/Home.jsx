@@ -7,7 +7,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import SEO from '../components/SEO';
 import Banner from '../components/Banner';
 import PanchangamWidget from '../components/PanchangamWidget';
-import { buildEventSchema } from '../constants/site';
+import { buildEventSchema, getPosterMeta } from '../constants/site';
 import '../styles/Home.css';
 
 /* ---- MOTION ANIMATION VARIANTS ---- */
@@ -63,16 +63,16 @@ const UPCOMING_FESTIVALS = [
     { 
         name: 'Thaipusam Kavadi Mahotsavam', 
         nameMl: 'തൈപ്പൂയം കാവടി മഹോത്സവം', 
-        date: new Date('2027-02-07'), 
-        tag: 'Grand Annual',
-        tagMl: 'വാർഷിക കാവടിയാട്ടം'
+        date: new Date('2027-01-22T05:00:00+05:30'), 
+        tag: 'Makaram 8 • Grand Annual',
+        tagMl: 'മകരം 8 • വാർഷിക കാവടിയാട്ടം'
     },
     { 
         name: 'Uthrattathi Mahotsavam', 
         nameMl: 'ഉത്രട്ടാതി മഹോത്സവം', 
-        date: new Date('2027-02-20'), 
-        tag: 'Premier Annual Festival',
-        tagMl: 'പ്രധാന വാർഷിക മഹോത്സവം'
+        date: new Date('2027-03-10T05:00:00+05:30'), 
+        tag: 'Kumbham 26 • Premier Annual Festival',
+        tagMl: 'കുംഭം 26 • പ്രധാന വാർഷിക മഹോത്സവം'
     },
     { 
         name: 'Vishu Kani Darshan', 
@@ -756,7 +756,9 @@ const Home = () => {
 
             {/* ---- POSTER LIGHTBOX MODAL ---- */}
             <AnimatePresence>
-                {activePosterModal && (
+                {activePosterModal && (() => {
+                    const posterMeta = getPosterMeta(activePosterModal, isML);
+                    return (
                     <motion.div 
                         className="poster-modal-overlay"
                         initial={{ opacity: 0 }}
@@ -775,10 +777,10 @@ const Home = () => {
                             <div className="poster-modal-header">
                                 <div>
                                     <h3 className="poster-modal-title">
-                                        {isML ? 'സ്കന്ദഷഷ്ടി മഹോത്സവം 2026 — ഔദ്യോഗിക അറിയിപ്പ്' : 'Skanda Shashti Mahotsavam 2026 — Official Circular'}
+                                        {posterMeta.title}
                                     </h3>
                                     <p className="poster-modal-sub">
-                                        {isML ? 'തുറയിൽക്കുന്ന് ശ്രീ സുബ്രഹ്മണ്യസ്വാമി ക്ഷേത്രം • 2026 നവംബർ 15 (1202 തുലാം 29)' : 'Thurayilkunnu Sree Subrahmanya Swami Temple • 15 Nov 2026'}
+                                        {posterMeta.subtitle}
                                     </p>
                                 </div>
                                 <button 
@@ -793,7 +795,7 @@ const Home = () => {
                             <div className="poster-modal-body" style={{ textAlign: 'center', background: '#0C0A09', padding: '1rem' }}>
                                 <img 
                                     src={activePosterModal} 
-                                    alt="Skanda Shashti Mahotsavam Announcement" 
+                                    alt={posterMeta.alt} 
                                     className="poster-modal-img" 
                                     style={{ maxHeight: '72vh', width: 'auto', maxWidth: '100%', objectFit: 'contain', borderRadius: '12px' }}
                                 />
@@ -826,7 +828,8 @@ const Home = () => {
                             </div>
                         </motion.div>
                     </motion.div>
-                )}
+                    );
+                })()}
             </AnimatePresence>
         </div>
     );

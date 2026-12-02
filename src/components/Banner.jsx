@@ -77,7 +77,7 @@ const Banner = () => {
 
     const slides = [
         {
-            url: '/images/festivals/skanda_sashti.jpg',
+            url: '/images/gallery/nilavilakku_deepam_tiers.jpg',
             tag: isML ? '✦ അടുത്ത പ്രധാന ഉത്സവം — 2026 ഡിസംബർ 22 - 27 (1202 ധനു 07 - 12)' : '✦ Next Major Festival — 22 to 27 December 2026 (1202 Dhanu 07 - 12)',
             title: isML ? 'നാലാമത് സ്കന്ദപുരാണ' : '4th Skanda Purana',
             highlight: isML ? 'വിചാര സത്രം 2026' : 'Vichara Sathram 2026',
@@ -153,14 +153,24 @@ const Banner = () => {
     const [, setTick] = useState(0);
     const [loadedIndices, setLoadedIndices] = useState(() => new Set([0, 1]));
 
-    useEffect(() => {
+    const slideCount = slides.length;
+
+    const preloadSlidePair = React.useCallback((idx) => {
         setLoadedIndices((prev) => {
+            const nextIdx = (idx + 1) % slideCount;
+            if (prev.has(idx) && prev.has(nextIdx)) return prev;
             const next = new Set(prev);
-            next.add(currentIndex);
-            next.add((currentIndex + 1) % slides.length);
+            next.add(idx);
+            next.add(nextIdx);
             return next;
         });
-    }, [currentIndex, slides.length]);
+    }, [slideCount]);
+
+    const goToSlide = (targetIdx) => {
+        const normalized = ((targetIdx % slideCount) + slideCount) % slideCount;
+        setCurrentIndex(normalized);
+        preloadSlidePair(normalized);
+    };
 
     useEffect(() => {
         const interval = setInterval(() => setTick((t) => t + 1), 60000);
@@ -171,13 +181,17 @@ const Banner = () => {
 
     useEffect(() => {
         const timer = setInterval(() => {
-            setCurrentIndex((prev) => (prev + 1) % slides.length);
+            setCurrentIndex((prev) => {
+                const next = (prev + 1) % slideCount;
+                preloadSlidePair(next);
+                return next;
+            });
         }, 7000);
         return () => clearInterval(timer);
-    }, [slides.length]);
+    }, [slideCount, preloadSlidePair]);
 
-    const prevSlide = () => setCurrentIndex((currentIndex - 1 + slides.length) % slides.length);
-    const nextSlide = () => setCurrentIndex((currentIndex + 1) % slides.length);
+    const prevSlide = () => goToSlide(currentIndex - 1);
+    const nextSlide = () => goToSlide(currentIndex + 1);
 
     return (
         <header className={`sanctuary-hero ${isML ? 'lang-ml' : ''}`}>
@@ -314,7 +328,7 @@ const Banner = () => {
                                 <button
                                     key={idx}
                                     className={`nav-dot ${idx === currentIndex ? 'active' : ''}`}
-                                    onClick={() => setCurrentIndex(idx)}
+                                    onClick={() => goToSlide(idx)}
                                     aria-label={`Go to slide ${idx + 1}`}
                                 />
                             ))}

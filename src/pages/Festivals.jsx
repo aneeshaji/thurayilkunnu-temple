@@ -6,7 +6,7 @@ import { Calendar, Star, Sparkles, ChevronRight, Clock, Flame, Bell, Eye, Extern
 import { motion, AnimatePresence } from 'framer-motion';
 import SEO from '../components/SEO';
 import PageHero from '../components/PageHero';
-import { buildEventSchema } from '../constants/site';
+import { buildEventSchema, getPosterMeta } from '../constants/site';
 import '../styles/Festivals.css';
 
 /* ---- ANIMATION VARIANTS ---- */
@@ -85,11 +85,11 @@ const Festivals = () => {
         {
             id: 4,
             name: isML ? 'സ്കന്ദഷഷ്ടി മഹോത്സവം' : 'Skanda Shashti Mahotsavam',
-            date: isML ? '2026 നവംബർ 15 ഞായറാഴ്ച (1202 തുലാം 29)' : '15 November 2026, Sunday (1202 Thulam 29)',
-            tag: isML ? '✦ 2026 ലെ അടുത്ത പ്രധാന ഉത്സവം — നവംബർ 15' : '✦ Next Major Festival 2026 — 15 November',
+            date: isML ? 'തുലാം മാസ മഹോത്സവം (അടുത്തത്: 2027 നവംബർ 4)' : 'Thulam Annual Festival (Next: 4 Nov 2027)',
+            tag: isML ? '✦ വാർഷിക പ്രധാന ഉത്സവം • ഷഷ്ടി വ്രതവും പൂജയും' : '✦ Annual Major Festival • Shashti Vratam & Pooja',
             description: isML 
-                ? 'തുറയിൽക്കുന്ന് ക്ഷേത്രത്തിലെ 2026 ലെ പ്രധാന ഉത്സവം. അന്നേ ദിവസം ഷഷ്ടി പൂജ, ക്ഷേത്രാലങ്കാരം, ചെണ്ടമേളം തുടങ്ങിയവ ഭഗവാന് നേർച്ചയായി സമർപ്പിക്കാം. ദേവസ്വം ഓഫീസ്: 9072722205.'
-                : 'Major temple festival of 2026 at Thurayilkunnu. Devotees are invited to sponsor Shashti Pooja, Temple Illumination & Floral Decoration, and Chenda Melam. Office: 9072722205.',
+                ? 'തുറയിൽക്കുന്ന് ക്ഷേത്രത്തിലെ പ്രധാന വാർഷിക ഉത്സവങ്ങളിൽ ഒന്ന്. അന്നേ ദിവസം ഷഷ്ടി പൂജ, ക്ഷേത്രാലങ്കാരം, ചെണ്ടമേളം തുടങ്ങിയവ ഭഗവാന് നേർച്ചയായി സമർപ്പിക്കാം. ദേവസ്വം ഓഫീസ്: 9072722205.'
+                : 'One of the major annual temple festivals at Thurayilkunnu. Devotees sponsor Shashti Pooja, Temple Illumination & Floral Decoration, and Chenda Melam. Office: 9072722205.',
             image: '/images/festivals/skanda_sashti_2026_poster.jpg',
             icon: <Sparkles size={24} />,
             highlights: isML ? ['ഷഷ്ടി പൂജ', 'ക്ഷേത്രാലങ്കാരം', 'ചെണ്ടമേളം സമർപ്പണം', 'വ്രതാനുഷ്ഠാനങ്ങൾ'] : ['Shashti Pooja', 'Temple Decoration', 'Chenda Melam', 'Fasting & Vows'],
@@ -561,7 +561,9 @@ const Festivals = () => {
 
             {/* ---- LIGHTBOX MODAL FOR OFFICIAL CIRCULARS ---- */}
             <AnimatePresence>
-                {activePosterModal && (
+                {activePosterModal && (() => {
+                    const posterMeta = getPosterMeta(activePosterModal, isML);
+                    return (
                     <motion.div 
                         className="poster-modal-overlay"
                         initial={{ opacity: 0 }}
@@ -580,10 +582,10 @@ const Festivals = () => {
                             <div className="poster-modal-header">
                                 <div>
                                     <h3 className="poster-modal-title">
-                                        {isML ? 'സ്കന്ദഷഷ്ടി മഹോത്സവം 2026 — ഔദ്യോഗിക അറിയിപ്പ്' : 'Skanda Shashti Mahotsavam 2026 — Official Circular'}
+                                        {posterMeta.title}
                                     </h3>
                                     <p className="poster-modal-sub">
-                                        {isML ? 'തുറയിൽക്കുന്ന് ശ്രീ സുബ്രഹ്മണ്യസ്വാമി ക്ഷേത്രം • 2026 നവംബർ 15 (1202 തുലാം 29)' : 'Thurayilkunnu Sree Subrahmanya Swami Temple • 15 Nov 2026'}
+                                        {posterMeta.subtitle}
                                     </p>
                                 </div>
                                 <button 
@@ -598,7 +600,7 @@ const Festivals = () => {
                             <div className="poster-modal-body" style={{ textAlign: 'center', background: '#0C0A09', padding: '1rem' }}>
                                 <img 
                                     src={activePosterModal} 
-                                    alt="Official Mahotsavam Announcement" 
+                                    alt={posterMeta.alt} 
                                     className="poster-modal-img" 
                                     style={{ maxHeight: '72vh', width: 'auto', objectFit: 'contain', borderRadius: '12px' }}
                                 />
@@ -623,7 +625,8 @@ const Festivals = () => {
                             </div>
                         </motion.div>
                     </motion.div>
-                )}
+                    );
+                })()}
             </AnimatePresence>
         </div>
     );
