@@ -1,13 +1,13 @@
 import React, { useRef, useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { Sparkles, Heart, BookOpen, Award, Clock, MapPin, ChevronRight, Phone, Quote, Calendar, ArrowRight, ShieldCheck, Sun, Bell, Flame, Eye, ExternalLink, X } from 'lucide-react';
+import { Sparkles, Heart, BookOpen, Award, Clock, MapPin, ChevronRight, Phone, Quote, Calendar, ArrowRight, ShieldCheck, Sun, Bell, Flame } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 // eslint-disable-next-line no-unused-vars
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import SEO from '../components/SEO';
 import Banner from '../components/Banner';
 import PanchangamWidget from '../components/PanchangamWidget';
-import { buildEventSchema, getPosterMeta } from '../constants/site';
+import { buildEventSchema } from '../constants/site';
 import '../styles/Home.css';
 
 /* ---- MOTION ANIMATION VARIANTS ---- */
@@ -39,27 +39,6 @@ const inViewProps = (margin = '-70px') => ({
 
 /* ---- FESTIVAL COUNTDOWN ---- */
 const UPCOMING_FESTIVALS = [
-    { 
-        name: 'Skanda Sashti Mahotsavam', 
-        nameMl: 'സ്കന്ദഷഷ്ടി മഹോത്സവം', 
-        date: new Date('2026-11-15T05:00:00+05:30'), 
-        tag: 'Next Grand Festival (1202 Thulam 29)',
-        tagMl: 'അടുത്ത മഹാ ഉത്സവം (1202 തുലാം 29)'
-    },
-    { 
-        name: 'Thrikarthika Deepotsavam', 
-        nameMl: 'തൃക്കാർത്തിക ദീപോത്സവം', 
-        date: new Date('2026-11-24'), 
-        tag: 'Deepa Festival',
-        tagMl: 'ദീപോത്സവം'
-    },
-    { 
-        name: '4th Skanda Purana Vichara Sathram', 
-        nameMl: 'നാലാമത് സ്കന്ദപുരാണ വിചാര സത്രം', 
-        date: new Date('2026-12-22T06:00:00+05:30'), 
-        tag: '6-Day Sacred Sathram (1202 Dhanu 07 - 12)',
-        tagMl: '6 ദിവസത്തെ പുണ്യ സത്രം (1202 ധനു 07 - 12)'
-    },
     { 
         name: 'Thaipusam Kavadi Mahotsavam', 
         nameMl: 'തൈപ്പൂയം കാവടി മഹോത്സവം', 
@@ -227,7 +206,6 @@ const SectionHead = ({ eyebrow, title, desc, to, isML }) => (
 const Home = () => {
     const { t, i18n } = useTranslation();
     const isML = i18n.language?.startsWith('ml');
-    const [activePosterModal, setActivePosterModal] = useState(null);
 
     const offerings = [
         { 
@@ -287,14 +265,6 @@ const Home = () => {
     ];
 
     const festivals = [
-        { 
-            name: isML ? 'നാലാമത് സ്കന്ദപുരാണ വിചാര സത്രം' : '4th Skanda Purana Vichara Sathram', 
-            date: isML ? '2026 ഡിസംബർ 22 - 27 (1202 ധനു 07 - 12)' : '22 – 27 December 2026 (1202 Dhanu 07 – 12)', 
-            desc: isML 
-                ? 'പ്രഭാത-രാത്രി ഭക്ഷണ സ്പോൺസർഷിപ്പ്, അന്നദാന സാധനങ്ങൾ, പൂജാ ദ്രവ്യങ്ങൾ എന്നിവ മുൻകൂറായി സമർപ്പിക്കാം. ദേവസ്വം ഓഫീസ്: 9072722205.' 
-                : 'Sponsorship of morning & dinner Annadanam, rice, vegetables, groceries, and pooja offerings. Office: 9072722205.', 
-            image: '/images/festivals/skanda_purana_sathram_2026_poster.jpg' 
-        },
         {
             name: isML ? 'വൃശ്ചിക ചിറപ്പ് (മണ്ഡലകാലം)' : 'Vrischika Chirappu (Mandala Kaalam)',
             date: isML ? 'വൃശ്ചികം 1 – ധനു 12 (നവംബർ 17 – ഡിസംബർ 27)' : 'Vrischikam 1 – Dhanu 12 (Nov 17 – Dec 27)',
@@ -367,14 +337,14 @@ const Home = () => {
         }
     ];
 
-    const upcomingFestivalEvent = buildEventSchema({
-        name: isML ? 'നാലാമത് സ്കന്ദപുരാണ വിചാര സത്രം 2026' : '4th Skanda Purana Vichara Sathram 2026',
-        description: isML 
-            ? 'തുറയിൽക്കുന്ന് ശ്രീ സുബ്രഹ്മണ്യസ്വാമി ക്ഷേത്രത്തിലെ നാലാമത് സ്കന്ദപുരാണ വിചാര സത്രം — സ്കന്ദപുരാണ പാരായണം, ആത്മീയ പ്രഭാഷണങ്ങൾ, പ്രഭാത-രാത്രി പുണ്യ അന്നദാനം.'
-            : '4th Skanda Purana Vichara Sathram at Thurayilkunnu Sree Subrahmanya Swami Temple, Karunagappally — sacred Skanda Purana recitation, divine discourses, and morning/night Annadanam.',
-        startDate: '2026-12-22T06:00:00+05:30',
-        endDate: '2026-12-27T21:00:00+05:30',
-        image: '/images/festivals/skanda_purana_sathram_2026_poster.jpg',
+    const thaipusamEvent = buildEventSchema({
+        name: isML ? 'തൈപ്പൂയം മഹോത്സവവും കാവടിയാട്ടവും 2027' : 'Thaipusam Kavadi Mahotsavam 2027',
+        description: isML
+            ? 'തുറയിൽക്കുന്ന് ശ്രീ സുബ്രഹ്മണ്യസ്വാമി ക്ഷേത്രത്തിലെ തൈപ്പൂയം കാവടി മഹോത്സവം — ഭക്തിസാന്ദ്രമായ കാവടിയാട്ടം, പാലഭിഷേകം, വിശേഷാൽ പൂജകൾ, അന്നദാനം.'
+            : 'Thaipusam Kavadi Mahotsavam at Thurayilkunnu Sree Subrahmanya Swami Temple, Karunagappally — Kavadiyattam, Palabhishekam, special poojas, and Annadanam.',
+        startDate: '2027-01-22T05:00:00+05:30',
+        endDate: '2027-01-22T22:00:00+05:30',
+        image: '/images/gallery/kavadi_procession.jpg',
         url: '/festivals'
     });
 
@@ -400,132 +370,11 @@ const Home = () => {
                     ? 'തുറയിൽക്കുന്ന് ക്ഷേത്രം, സുബ്രഹ്മണ്യ സ്വാമി ക്ഷേത്രം, വൃശ്ചിക ചിറപ്പ്, മണ്ഡലകാലം, കരുനാഗപ്പള്ളി ക്ഷേത്രങ്ങൾ, മുരുകൻ ക്ഷേത്രം കേരളം, സ്കന്ദഷഷ്ടി, തൈപ്പൂയം, വഴിപാടുകൾ, പൂജാ സമയം, ആലുംകടവ്'
                     : 'Thurayilkunnu temple, Thurayilkunnu Sree Subrahmanya Swami Temple, Vrischika Chirappu, Mandala Kaalam, Karunagappally temple, Murugan temple Kerala, Lord Subrahmanya, Thaipusam, Skanda Shashti, Kollam temples'}
                 url="/"
-                schema={[upcomingFestivalEvent, mandalaKaalamEvent]}
+                schema={[thaipusamEvent, mandalaKaalamEvent]}
                 faqs={homeFaqs}
             />
             <Banner />
             <FestivalCountdown />
-
-            {/* ---- UPCOMING MAJOR EVENT SPOTLIGHT (4TH SKANDA PURANA VICHARA SATHRAM) ---- */}
-            <motion.section 
-                className="sanctuary-section event-spotlight-section" 
-                {...inViewProps()} 
-                variants={fadeInUp}
-            >
-                <div className="sanctuary-container">
-                    <div className="event-proclamation-card">
-                        {/* Top Ornamental Header Band */}
-                        <div className="proclamation-header-band">
-                            <div className="proclamation-eyebrow">
-                                <span className="proclamation-gold-sparkle">✦</span>
-                                <span className="proclamation-eyebrow-text">
-                                    {isML ? 'അടുത്ത പ്രധാന ഉത്സവം • 1202 ധനു 07 - 12' : 'Next Major Festival • 1202 Dhanu 07 - 12'}
-                                </span>
-                                <span className="proclamation-gold-sparkle">✦</span>
-                            </div>
-                            <div className="proclamation-date-chip">
-                                <Calendar size={14} className="proclamation-cal-icon" />
-                                <span>{isML ? '2026 ഡിസംബർ 22 - 27 (ചൊവ്വ - ഞായർ)' : '22 – 27 December 2026 (Tue – Sun)'}</span>
-                            </div>
-                        </div>
-
-                        <div className="proclamation-main-grid">
-                            {/* Left Side: Devotional Details */}
-                            <div className="proclamation-copy-col">
-                                <span className="proclamation-temple-name">
-                                    {isML ? 'ശ്രീ സുബ്രഹ്മണ്യസ്വാമി ക്ഷേത്രം തുറയിൽക്കുന്ന്' : 'Thurayilkunnu Sree Subrahmanya Swami Temple'}
-                                </span>
-                                <h2 className="proclamation-title">
-                                    {isML ? 'നാലാമത് സ്കന്ദപുരാണ വിചാര സത്രം' : '4th Skanda Purana Vichara Sathram'}
-                                    <span className="proclamation-year-accent"> 2026</span>
-                                </h2>
-                                <p className="proclamation-lead">
-                                    {isML 
-                                        ? 'നാലാമത് സ്കന്ദപുരാണ വിചാര സത്രത്തോടനുബന്ധിച്ച് പ്രഭാതഭക്ഷണം, രാത്രിഭക്ഷണം എന്നിവ സ്പോൺസർ ചെയ്യുവാൻ ഉദ്ദേശിക്കുന്ന ഭക്തജനങ്ങളും അരി, പച്ചക്കറി, പലവ്യഞ്ജനങ്ങൾ, പൂജാ ദ്രവ്യങ്ങൾ തുടങ്ങിയവ മുൻകൂറായി സമർപ്പിക്കുവാൻ ആഗ്രഹിക്കുന്ന ഭക്തജനങ്ങളും എത്രയും പെട്ടെന്ന് ദേവസ്വം ഓഫീസുമായോ താഴെക്കാണുന്ന നമ്പരിലോ ബന്ധപ്പെടുക.'
-                                        : 'In connection with the 4th Skanda Purana Vichara Sathram, devotees wishing to sponsor morning breakfast (Prabhatha Bhojanam) or dinner (Rathri Bhojanam), or offer rice, vegetables, groceries, and pooja offerings in advance are cordially requested to contact the Devaswom Office.'}
-                                </p>
-
-                                {/* Sacred Dedications 4-Box Grid */}
-                                <div className="proclamation-dedications-grid">
-                                    <div className="dedication-tile">
-                                        <span className="dedication-symbol">🍲</span>
-                                        <div className="dedication-text">
-                                            <strong>{isML ? 'പ്രഭാതഭക്ഷണം' : 'Breakfast Sponsorship'}</strong>
-                                            <span>{isML ? 'അന്നദാന സമർപ്പണം' : 'Prabhatha Bhojanam'}</span>
-                                        </div>
-                                    </div>
-                                    <div className="dedication-tile">
-                                        <span className="dedication-symbol">🌙</span>
-                                        <div className="dedication-text">
-                                            <strong>{isML ? 'രാത്രിഭക്ഷണം' : 'Dinner Sponsorship'}</strong>
-                                            <span>{isML ? 'അന്നദാന സമർപ്പണം' : 'Rathri Bhojanam'}</span>
-                                        </div>
-                                    </div>
-                                    <div className="dedication-tile">
-                                        <span className="dedication-symbol">🌾</span>
-                                        <div className="dedication-text">
-                                            <strong>{isML ? 'അന്നദാന ദ്രവ്യങ്ങൾ' : 'Annadanam Provisions'}</strong>
-                                            <span>{isML ? 'അരി, പച്ചക്കറി, പലവ്യഞ്ജനങ്ങൾ' : 'Rice, Vegetables & Provisions'}</span>
-                                        </div>
-                                    </div>
-                                    <div className="dedication-tile">
-                                        <span className="dedication-symbol">🪔</span>
-                                        <div className="dedication-text">
-                                            <strong>{isML ? 'പൂജാ ദ്രവ്യങ്ങൾ' : 'Pooja Offerings'}</strong>
-                                            <span>{isML ? 'ഹോമ-പൂജാ സമർപ്പണം' : 'Sacred Ritual Items'}</span>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                {/* Action Buttons Row */}
-                                <div className="proclamation-actions-group">
-                                    <a href="tel:+919072722205" className="proclamation-call-btn">
-                                        <Phone size={15} />
-                                        <span>{isML ? 'വിളിക്കുക: 9072722205' : 'Call: 90727 22205'}</span>
-                                    </a>
-
-                                    <button 
-                                        type="button" 
-                                        className="proclamation-circular-btn"
-                                        onClick={() => setActivePosterModal('/images/festivals/skanda_purana_sathram_2026_poster.jpg')}
-                                    >
-                                        <Eye size={15} />
-                                        <span>{isML ? 'പൂർണ്ണ അറിയിപ്പ് കാണുക' : 'View Full Poster'}</span>
-                                    </button>
-
-                                    <Link to="/festivals" className="proclamation-calendar-link">
-                                        <span>{isML ? 'ഉത്സവ കലണ്ടർ' : 'Festival Calendar'}</span>
-                                        <ChevronRight size={14} />
-                                    </Link>
-                                </div>
-                            </div>
-
-                            {/* Right Side: Uncropped Framed Poster */}
-                            <div className="proclamation-poster-col">
-                                <div 
-                                    className="proclamation-poster-easel"
-                                    onClick={() => setActivePosterModal('/images/festivals/skanda_purana_sathram_2026_poster.jpg')}
-                                    role="button"
-                                    tabIndex={0}
-                                    title={isML ? 'പോസ്റ്റർ പൂർണ്ണ രൂപത്തിൽ കാണാൻ ക്ലിക്ക് ചെയ്യുക' : 'Click to view full poster'}
-                                >
-                                    <div className="poster-brass-matting">
-                                        <img 
-                                            src="/images/festivals/skanda_purana_sathram_2026_poster.jpg" 
-                                            alt="4th Skanda Purana Vichara Sathram 2026 Official Circular" 
-                                            className="proclamation-poster-image"
-                                        />
-                                        <div className="poster-click-lens-badge">
-                                            <Eye size={13} />
-                                            <span>{isML ? 'വലുതാക്കി കാണുക' : 'Click to Enlarge'}</span>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </motion.section>
 
             {/* ---- WELCOME & HERITAGE ---- */}
             <motion.section className="sanctuary-section welcome-heritage" {...inViewProps()} variants={stagger}>
@@ -754,83 +603,6 @@ const Home = () => {
                 </div>
             </motion.section>
 
-            {/* ---- POSTER LIGHTBOX MODAL ---- */}
-            <AnimatePresence>
-                {activePosterModal && (() => {
-                    const posterMeta = getPosterMeta(activePosterModal, isML);
-                    return (
-                    <motion.div 
-                        className="poster-modal-overlay"
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        exit={{ opacity: 0 }}
-                        onClick={() => setActivePosterModal(null)}
-                    >
-                        <motion.div 
-                            className="poster-modal-dialog"
-                            initial={{ scale: 0.94, opacity: 0 }}
-                            animate={{ scale: 1, opacity: 1 }}
-                            exit={{ scale: 0.94, opacity: 0 }}
-                            onClick={(e) => e.stopPropagation()}
-                            style={{ maxWidth: '640px' }}
-                        >
-                            <div className="poster-modal-header">
-                                <div>
-                                    <h3 className="poster-modal-title">
-                                        {posterMeta.title}
-                                    </h3>
-                                    <p className="poster-modal-sub">
-                                        {posterMeta.subtitle}
-                                    </p>
-                                </div>
-                                <button 
-                                    type="button" 
-                                    className="poster-modal-close"
-                                    onClick={() => setActivePosterModal(null)}
-                                    aria-label="Close"
-                                >
-                                    <X size={20} />
-                                </button>
-                            </div>
-                            <div className="poster-modal-body" style={{ textAlign: 'center', background: '#0C0A09', padding: '1rem' }}>
-                                <img 
-                                    src={activePosterModal} 
-                                    alt={posterMeta.alt} 
-                                    className="poster-modal-img" 
-                                    style={{ maxHeight: '72vh', width: 'auto', maxWidth: '100%', objectFit: 'contain', borderRadius: '12px' }}
-                                />
-                            </div>
-                            <div className="poster-modal-footer">
-                                <a 
-                                    href="tel:+919072722205"
-                                    className="spotlight-btn-call"
-                                    style={{ textDecoration: 'none' }}
-                                >
-                                    <Phone size={15} />
-                                    <span>{isML ? 'വിളിക്കുക: 9072722205' : 'Call 9072722205'}</span>
-                                </a>
-                                <a 
-                                    href={activePosterModal} 
-                                    target="_blank" 
-                                    rel="noopener noreferrer" 
-                                    className="poster-download-btn"
-                                >
-                                    <ExternalLink size={15} />
-                                    <span>{isML ? 'പൂർണ്ണ രൂപത്തിൽ തുറക്കുക' : 'Open Full Image'}</span>
-                                </a>
-                                <button 
-                                    type="button" 
-                                    className="poster-close-action"
-                                    onClick={() => setActivePosterModal(null)}
-                                >
-                                    {isML ? 'അടയ്ക്കുക' : 'Close'}
-                                </button>
-                            </div>
-                        </motion.div>
-                    </motion.div>
-                    );
-                })()}
-            </AnimatePresence>
         </div>
     );
 };

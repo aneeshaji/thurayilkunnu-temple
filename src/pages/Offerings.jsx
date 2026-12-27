@@ -1431,12 +1431,12 @@ Please confirm my booking. Thank you!`;
                                 margin: '0 0 6px',
                                 fontFamily: "'Cinzel', 'Noto Sans Malayalam', serif"
                             }}>
-                                {isML ? 'വൃശ്ചിക ചിറപ്പ് (മണ്ഡലകാലം) & സ്കന്ദപുരാണ സത്രം — സമർപ്പണങ്ങൾ' : 'Vrischika Chirappu (Mandala Kaalam) & Sathram — Offerings Dedication'}
+                                {isML ? 'വൃശ്ചിക ചിറപ്പ് (മണ്ഡലകാലം) & ഉത്സവ വഴിപാടുകൾ — സമർപ്പണങ്ങൾ' : 'Vrischika Chirappu (Mandala Kaalam) & Festival Offerings'}
                             </h3>
                             <p style={{ color: 'rgba(255, 255, 255, 0.88)', fontSize: '0.88rem', margin: 0, lineHeight: 1.6 }}>
                                 {isML 
-                                    ? 'മണ്ഡലകാലത്തെ വൃശ്ചിക ചിറപ്പ്, ചുറ്റുവിളക്ക്, വിശേഷാൽ ദീപാരാധന എന്നിവയും സ്കന്ദപുരാണ സത്രത്തോടനുബന്ധിച്ചുള്ള പ്രഭാത-രാത്രി ഭക്ഷണ സ്പോൺസർഷിപ്പും ദ്രവ്യ സമർപ്പണങ്ങളും നടത്തുന്നതിനായി ദേവസ്വം ഓഫീസുമായി (9072722205) ബന്ധപ്പെടുക.'
-                                    : 'Devotees wishing to sponsor daily Vrischika Chirappu, Chuttuvilakku illumination during Mandala Kaalam, or breakfast/dinner Annadanam & offerings for the 4th Skanda Purana Sathram may contact Devaswom: 9072722205.'}
+                                    ? 'മണ്ഡലകാലത്തെ വൃശ്ചിക ചിറപ്പ്, ചുറ്റുവിളക്ക്, വിശേഷാൽ ദീപാരാധന എന്നിവയും വരാനിരിക്കുന്ന തൈപ്പൂയം ഉൾപ്പെടെയുള്ള വിശേഷ ദിവസങ്ങളിലെ വഴിപാട് സമർപ്പണങ്ങൾക്കുമായി ദേവസ്വം ഓഫീസുമായി (9072722205) ബന്ധപ്പെടുക.'
+                                    : 'Devotees wishing to sponsor Vrischika Chirappu, Chuttuvilakku illumination during Mandala Kaalam, or special vazhipadus for upcoming festivals like Thaipusam may contact Devaswom: 9072722205.'}
                             </p>
                         </div>
                         <div style={{ display: 'flex', gap: '10px', alignItems: 'center', flexWrap: 'wrap' }}>

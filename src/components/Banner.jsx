@@ -77,16 +77,16 @@ const Banner = () => {
 
     const slides = [
         {
-            url: '/images/gallery/nilavilakku_deepam_tiers.jpg',
-            tag: isML ? '✦ അടുത്ത പ്രധാന ഉത്സവം — 2026 ഡിസംബർ 22 - 27 (1202 ധനു 07 - 12)' : '✦ Next Major Festival — 22 to 27 December 2026 (1202 Dhanu 07 - 12)',
-            title: isML ? 'നാലാമത് സ്കന്ദപുരാണ' : '4th Skanda Purana',
-            highlight: isML ? 'വിചാര സത്രം 2026' : 'Vichara Sathram 2026',
+            url: '/images/gallery/kavadi_procession.jpg',
+            tag: isML ? '✦ അടുത്ത പ്രധാന ഉത്സവം — 2027 ജനുവരി 22 (1202 മകരം 08)' : '✦ Next Major Festival — 22 January 2027 (1202 Makaram 08)',
+            title: isML ? 'തൈപ്പൂയം കാവടി' : 'Thaipusam Kavadi',
+            highlight: isML ? 'മഹോത്സവം 2027' : 'Mahotsavam 2027',
             desc: isML 
-                ? 'പ്രഭാത-രാത്രി ഭക്ഷണ സ്പോൺസർഷിപ്പ്, അന്നദാന സാധനങ്ങൾ, പൂജാ ദ്രവ്യങ്ങൾ എന്നിവ മുൻകൂറായി സമർപ്പിക്കാൻ ബന്ധപ്പെടുക: 9072722205.' 
-                : 'Sponsor morning & night Annadanam, rice, vegetables, provisions and sacred pooja offerings for the 6-day Sathram. Contact: 9072722205.',
+                ? 'ഭക്തിസാന്ദ്രമായ കാവടിയാട്ടം, പാലഭിഷേകം, വിശേഷാൽ പൂജകൾ, മഹാ അന്നദാനം. വഴിപാടുകൾക്കും വിവരങ്ങൾക്കും: 9072722205.' 
+                : 'Celebrate sacred Kavadiyattam, Palabhishekam, special poojas, and grand Annadanam at Thurayilkunnu. Contact Devaswom: 9072722205.',
             isFestivalSlide: true,
             actionLink: '/festivals',
-            actionText: isML ? 'സത്ര വിവരങ്ങൾ കാണുക' : 'View Sathram Details',
+            actionText: isML ? 'ഉത്സവ വിവരങ്ങൾ കാണുക' : 'View Festival Details',
             phoneText: isML ? 'നേർച്ചയ്ക്ക് വിളിക്കുക: 9072722205' : 'Call Devaswom: 9072722205'
         },
         {

@@ -178,13 +178,6 @@ export const buildEventSchema = ({ name, description, startDate, endDate, image,
 });
 
 const POSTER_META_MAP = {
-    '/images/festivals/skanda_purana_sathram_2026_poster.jpg': {
-        titleEn: '4th Skanda Purana Vichara Sathram 2026 — Official Circular',
-        titleMl: 'നാലാമത് സ്കന്ദപുരാണ വിചാര സത്രം 2026 — ഔദ്യോഗിക അറിയിപ്പ്',
-        subEn: `${TEMPLE_NAME_EN} • 22 – 27 Dec 2026 (1202 Dhanu 07 – 12)`,
-        subMl: `${TEMPLE_NAME_ML} • 2026 ഡിസംബർ 22 – 27 (1202 ധനു 07 – 12)`,
-        alt: '4th Skanda Purana Vichara Sathram 2026 Official Circular'
-    },
     '/images/festivals/skanda_sashti_2026_poster.jpg': {
         titleEn: 'Skanda Shashti Mahotsavam 2026 — Official Circular',
         titleMl: 'സ്കന്ദഷഷ്ടി മഹോത്സവം 2026 — ഔദ്യോഗിക അറിയിപ്പ്',
